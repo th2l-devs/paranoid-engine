@@ -1,0 +1,42 @@
+package states;
+
+import flixel.input.keyboard.FlxKey;
+import flixel.input.gamepad.FlxGamepad;
+import states.FlashingState;
+import states.MainMenuState;
+
+class InitialState extends MusicBeatState {
+    public static var muteKeys:Array<FlxKey> = [];
+    public static var volumeDownKeys:Array<FlxKey> = [];
+    public static var volumeUpKeys:Array<FlxKey> = [];
+
+    override function create() {
+        FlxTransitionableState.skipNextTransIn = true;
+		FlxTransitionableState.skipNextTransOut = true;
+        
+        try {
+            trace("Initiating the game..");
+            
+            // Add delay to ensure everything initializes
+            new FlxTimer().start(0.5, function(_) {
+                Paths.clearUnusedMemory();
+                Paths.clearStoredMemory();
+
+                ClientPrefs.loadPrefs();
+                persistentUpdate = true;
+
+                if(FlxG.save.data.flashing == null && !FlashingState.leftState) {
+                    MusicBeatState.switchState(new FlashingState());
+                    if (ClientPrefs.data.showFPS) ClientPrefs.data.showFPS = false;
+                } else {
+                    FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+                    MusicBeatState.switchState(new MainMenuState());
+                }
+            });
+        } catch(e:Dynamic) {
+            trace('Initialization failed: $e');
+        }
+
+        super.create();
+    }
+}

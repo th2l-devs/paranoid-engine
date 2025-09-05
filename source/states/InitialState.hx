@@ -11,8 +11,18 @@ class InitialState extends MusicBeatState {
     public static var volumeUpKeys:Array<FlxKey> = [];
 
     override function create() {
-        FlxTransitionableState.skipNextTransIn = true;
-		FlxTransitionableState.skipNextTransOut = true;
+        // shit to make it work
+        Paths.clearStoredMemory();
+        ClientPrefs.loadPrefs();
+        Language.reloadPhrases();
+
+        super.create();
+
+        if(FlxG.save.data.flashing == null && !FlashingState.leftState) {
+            FlxTransitionableState.skipNextTransIn = true;
+            FlxTransitionableState.skipNextTransOut = true;
+            //MusicBeatState.switchState(new FlashingState());
+        } 
         
         try {
             trace("Initiating the game..");

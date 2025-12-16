@@ -172,9 +172,9 @@ class WeekData {
 		}
 		#end
 
-		if(rawJson != null && rawJson.length > 0) {
+		/*if(rawJson != null && rawJson.length > 0) {
 			return cast tjson.TJSON.parse(rawJson);
-		}
+		}*/
 		return null;
 	}
 

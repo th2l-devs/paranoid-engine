@@ -822,7 +822,7 @@ class ModItem extends FlxSpriteGroup
 			try
 			{
 				//trace('trying to load settings: $folder');
-				settings = tjson.TJSON.parse(data);
+				settings = null;//tjson.TJSON.parse(data);
 			}
 			catch(e:Dynamic)
 			{

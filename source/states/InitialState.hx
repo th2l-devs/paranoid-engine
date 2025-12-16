@@ -21,8 +21,8 @@ class InitialState extends MusicBeatState {
         if(FlxG.save.data.flashing == null && !FlashingState.leftState) {
             FlxTransitionableState.skipNextTransIn = true;
             FlxTransitionableState.skipNextTransOut = true;
-            //MusicBeatState.switchState(new FlashingState());
-        } 
+            MusicBeatState.switchState(new FlashingState());
+        }
         
         try {
             trace("Initiating the game..");
@@ -30,7 +30,7 @@ class InitialState extends MusicBeatState {
             // Add delay to ensure everything initializes
             new FlxTimer().start(0.5, function(_) {
                 Paths.clearUnusedMemory();
-                Paths.clearStoredMemory();
+                // Paths.clearStoredMemory(); -- Idk why but this causes crashes
 
                 ClientPrefs.loadPrefs();
                 persistentUpdate = true;
